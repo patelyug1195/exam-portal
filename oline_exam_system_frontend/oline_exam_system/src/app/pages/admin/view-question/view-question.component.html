@@ -1,0 +1,49 @@
+<mat-card >
+    <mat-card-content >
+        <h1>Question of {{quizName}}</h1>
+    </mat-card-content>
+    <mat-divider></mat-divider>
+    <div class="container text-center mt10 mb10">
+        <button class="addque" [disabled]="addDisable()" (click)="addQuestion(quiz)" mat-mini-fab aria-label="Example icon button with a bookmark icon">
+            <mat-icon>add</mat-icon>
+          </button>
+    </div>
+</mat-card> 
+
+<div class="scrollable">
+  <div class="bootstrap-wrapper">
+    <div class="container">
+        <div class="row" >
+          <div class="col-md-12">
+            <mat-card *ngFor="let q of questions; let i = index" class="mt20" >
+                <mat-card-content>
+                    <h3><b>Q {{i+1}}</b> <span class="ml20" [innerHTML]="q.queContent"></span></h3>
+                    <div class="row">
+                        <div class="col-md-12 mt10" *ngFor="let answer of q.answer; let i=index" >
+                          <div>
+                            <label>{{i+1}})  {{ answer.ansContent }}</label>
+                          </div>
+                        </div>
+                        
+                        <div class="ml10" *ngFor="let answer of q.answer; let i=index">
+                          <div *ngIf="q.answer[i].isCorrect==true">
+                            <br>
+                            <p ><b>Corect Answer: {{answer.ansContent }}</b></p>
+                          </div>
+                        </div>
+                    </div>
+                </mat-card-content>
+                <mat-card-actions>
+                  <button mat-icon-button class="ml10" style="color: green;" type="submit" (click)="updateQuestion(q)"><mat-icon>edit</mat-icon></button>
+                  <button mat-icon-button class="ml10" style="color: red;" type="submit" (click)="deleteQuestion(q.questionId)"><mat-icon>delete</mat-icon></button>
+    
+                </mat-card-actions>
+            </mat-card>
+            <!-- <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of users"></mat-paginator> -->
+          </div>
+        </div>
+    </div>
+</div>
+
+
+</div>

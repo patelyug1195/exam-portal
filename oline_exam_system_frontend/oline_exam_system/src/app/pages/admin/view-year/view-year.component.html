@@ -1,0 +1,57 @@
+<div>
+  <mat-card>
+    <mat-card-header>
+        <mat-card-title>{{departmentData.departmentName}}</mat-card-title>
+        <mat-card-subtitle>{{departmentData.departmentDesc}}</mat-card-subtitle>
+    </mat-card-header>
+    
+    <!-- <mat-divider></mat-divider> -->
+    <!-- <div class="container text-center mt10 mb10">
+        <button routerLink="/admin/add-year" mat-mini-fab color="primary" aria-label="Example icon button with a bookmark icon">
+          <mat-icon>add</mat-icon>
+        </button>
+    </div> -->
+    
+</mat-card>
+</div>
+ 
+<!-- <mat-card class="example-card mt10" *ngFor="let y of years">
+    <mat-card-content>
+        <mat-card-title>{{y.year}}</mat-card-title>
+        <mat-card-subtitle>{{y.department.departmentName}}</mat-card-subtitle>
+    </mat-card-content>
+</mat-card> -->
+
+<!-- <mat-card>
+  <mat-card-header>
+    <mat-card-title>year</mat-card-title>
+  </mat-card-header>
+</mat-card> -->
+
+<div class="content mt10 mb10">
+    <div fxLayout="row wrap">
+      <div fxFlex="50%" *ngFor="let year of years">
+        <mat-card class="mat-elevation-z4 mr10 mb10" >
+          <mat-card-content>
+            <mat-card-title>{{year.year}}</mat-card-title>
+            <mat-card-subtitle>{{year.department.departmentName}}</mat-card-subtitle>
+          </mat-card-content>
+          <mat-card-actions>
+            <button  mat-icon-button style="color: #27384b;" aria-label="Example icon button with a bookmark icon"
+              (click)="getSubjectByYearId(year)">
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                    <button class="ml10" mat-icon-button style="color: red;" aria-label="Example icon button with a bookmark icon" (click)="deleteYear(year.yearId)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                    <button class="ml10" mat-icon-button style="color: green;" aria-label="Example icon button with a bookmark icon"
+                        (click)="updateYear(year)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+</div>
+
+

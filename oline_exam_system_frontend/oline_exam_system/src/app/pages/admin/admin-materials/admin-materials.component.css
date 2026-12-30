@@ -1,0 +1,148 @@
+.full-width {
+  width: 100%;
+}
+
+.form-container {
+  margin-top: 10px;
+}
+
+.form-card {
+  padding: 16px;
+}
+
+.file-upload-section {
+  margin-bottom: 16px;
+}
+
+.file-upload-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.file-upload-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1.5px dashed #27384b;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+.upload-btn {
+  background-color: #27384b !important;
+  color: white !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.selected-file-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e8f0fe;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #1a73e8;
+}
+
+.current-file-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #333;
+}
+
+.no-file-text {
+  font-size: 13px;
+  color: #888;
+}
+
+.file-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.file-name {
+  font-weight: 500;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-size {
+  color: #666;
+  font-size: 12px;
+}
+
+.sub-hint {
+  font-size: 12px;
+  color: #777;
+  margin-left: 4px;
+}
+
+.form-actions {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.button-container {
+  display: inline-block;
+}
+
+.deletebtn {
+  color: #e53935;
+}
+
+.desc-cell {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-cell {
+  display: flex;
+  align-items: center;
+}
+
+.download-cell-btn {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.file-text-truncate {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.ml10 {
+  margin-left: 10px;
+}
+
+.mt10 {
+  margin-top: 10px;
+}
+
+.mb10 {
+  margin-bottom: 10px;
+}

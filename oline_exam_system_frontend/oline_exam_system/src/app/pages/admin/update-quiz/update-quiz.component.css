@@ -1,0 +1,29 @@
+.w100{
+    width: 100%;
+}
+.ml5{
+    margin-right: 5px;
+}
+input
+{
+  display: flexbox;
+  height: 45px;
+  width: 100%;
+  /* background-color: rgba(255,255,255,0.07); */
+  border: fill;
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 10;
+  /* border-color: "primary"; */
+}
+.scrollable {
+  height: 500px;
+  overflow: auto;
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+  margin-top: 20px;
+}
+
+.scrollable::-webkit-scrollbar {
+  display: none;
+}

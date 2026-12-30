@@ -1,0 +1,66 @@
+<div class="body">
+    <div class="bootstrap-wrapper">
+        <div class="container">
+            <div class="row" >
+                <div class="col-md-7 offset-md-2">
+    
+                    <mat-card class="card">
+                        <div class="row">
+                            <div class="col-md-4 ">
+                                <h1>
+                                    Online Exam System
+                                </h1>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="container">
+                                    <img src="../../../assets/images/logo2.png" alt=""/>
+                                </div>
+
+                                <mat-card-content class="login-col">
+                                    <h1 class="text-center">Login Here</h1>
+                
+                                    <!-- {{ loginData | json }} -->
+                
+                                    <form #login="ngForm" (ngSubmit)="login.form.valid && formSubmit()" novalidate>
+                
+                                        <!-- username field -->
+                                        <mat-form-field class="full-width" appearance="outline">
+                                            <mat-label>Username</mat-label>
+                                            <input 
+                                            [(ngModel)]="loginData.username"
+                                            name="username"
+                                            required matInput placeholder="Enter Username" #username="ngModel">
+                                            <!-- <mat-hint>valid User Name</mat-hint> -->
+                                        </mat-form-field>
+                
+                                        <!-- password field -->
+                                        <mat-form-field class="full-width" appearance="outline">
+                                            <mat-label>Password</mat-label>
+                                            <input [(ngModel)]="loginData.password" name="password" [type]="hide ? 'password' : 'text'" required matInput placeholder="Enter Password" #password="ngModel">
+                                            <!-- <button type="button" mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                                              <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                                            </button> -->
+                                        </mat-form-field>
+                
+                                        <mat-label><a href="/forgot-password">Forgot Password?</a></mat-label>
+                                        <mat-card-actions >
+                                            <div class="container text-center">
+                                                <button  mat-raised-button style="background-color: #2f4864; color: white; border-radius: 20px; width: 100px; " type="submit">Login</button>
+                                                <!-- <button class="ml20" mat-raised-button color="accent">Reset</button> -->
+                                            </div>
+                                        </mat-card-actions>
+                                    
+                                    </form>
+                                
+                                </mat-card-content>
+                            </div>
+                        </div>
+                    
+                    </mat-card >
+              
+              </div>
+            </div>
+        </div>
+    </div>
+</div>
+

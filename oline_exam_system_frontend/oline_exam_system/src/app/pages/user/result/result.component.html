@@ -1,0 +1,44 @@
+<div class="bootstrap-wrapper">
+    <div class="row">
+        <div class="col-md-9 offset-md-2">
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>Quiz Result</mat-card-title>
+                </mat-card-header>
+                <br>
+
+                <!-- Result process ho raha hai -->
+                <mat-card-content *ngIf="isProcessing">
+                    <div style="text-align: center; padding: 20px;">
+                        <mat-spinner style="margin: 0 auto;" diameter="40"></mat-spinner>
+                        <p style="margin-top: 15px;">Processing your result, please wait...</p>
+                    </div>
+                </mat-card-content>
+
+                <!-- Result load nahi ho paya, retries khatam ho gaye -->
+                <mat-card-content *ngIf="!isProcessing && loadFailed">
+                    <div style="text-align: center; padding: 20px;">
+                        <p style="color: red;">Unable to load your result right now. Please try again.</p>
+                        <button mat-raised-button color="primary" (click)="tryAgain()">Try Again</button>
+                    </div>
+                </mat-card-content>
+
+                <!-- Result sahi se load ho gaya -->
+                <mat-card-content *ngIf="!isProcessing && !loadFailed">
+                    <h3><b>Exam Name :</b> {{examName}}</h3>
+                    <h3><b>Correct Answer :</b> {{correctAnswer}} </h3>
+                    <h3><b>Question Attempted :</b> {{queAttempted}} </h3>
+                    <h3><b>total Question :</b> {{totalQue}} </h3>
+                    <h3><b>Obtain Marks :</b> {{obtainMarks}} </h3>
+                    <h3><b>Total Max.Marks :</b> {{result.quiz.maxMarks}} </h3>
+                    <h3><b>Result Status :</b> {{resultStatus}}</h3>
+                </mat-card-content>
+
+                <mat-card-actions>
+                    <!-- <button mat-button routerLink="/user/home">Go to Home</button> -->
+                    <button mat-raised-button class="backbtn" routerLink="/user/attempted"> Back </button>
+                  </mat-card-actions>
+            </mat-card>
+        </div>
+    </div>
+</div>

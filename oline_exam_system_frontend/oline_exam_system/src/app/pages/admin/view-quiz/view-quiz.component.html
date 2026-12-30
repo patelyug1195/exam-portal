@@ -1,0 +1,135 @@
+<mat-card >
+    <mat-card-content >
+        <mat-card-title-group>
+            <mat-card-title> {{subjectName}} </mat-card-title>
+            <mat-card-subtitle> {{yearName}} / {{departmentName}} </mat-card-subtitle>
+            <!-- <mat-card-subtitle>  </mat-card-subtitle> -->
+        </mat-card-title-group>
+    </mat-card-content>
+    <mat-divider></mat-divider>
+</mat-card> 
+<br>
+<mat-card >
+    <mat-card-content >
+        <h1 style="margin-left: 40%;">All Quizes</h1>
+    </mat-card-content>
+    <mat-divider></mat-divider>
+</mat-card> 
+
+<br>
+
+<div class="mat-elevation-z8 mb10 mr10">
+    <table mat-table [dataSource]="dataSource" >
+    
+        <ng-container matColumnDef="quizname">
+          <th mat-header-cell *matHeaderCellDef> Quiz Name</th>
+          <td mat-cell *matCellDef="let element"> {{element.quizName}} </td>
+        </ng-container>
+      
+        <ng-container matColumnDef="subject">
+          <th mat-header-cell *matHeaderCellDef> Subject </th>
+          <td mat-cell *matCellDef="let element"> {{element.subject.subjectName}} </td>
+        </ng-container>
+    
+        <ng-container matColumnDef="starttime">
+            <th mat-header-cell *matHeaderCellDef> Start Time </th>
+            <td mat-cell *matCellDef="let element"> {{element.startTime | date:'short':'UTC'}} </td>
+          </ng-container>
+    
+        <ng-container matColumnDef="endtime">
+            <th mat-header-cell *matHeaderCellDef> End Time </th>
+            <td mat-cell *matCellDef="let element"> {{element.endTime | date:'short':'UTC'}} </td>
+        </ng-container>
+    
+        <!-- <ng-container matColumnDef="passingmarks">
+            <th mat-header-cell *matHeaderCellDef> passing Marks </th>
+            <td mat-cell *matCellDef="let element"> {{element.passingMarks}} </td>
+        </ng-container>
+    
+        <ng-container matColumnDef="maxmarks">
+            <th mat-header-cell *matHeaderCellDef> Max. Marks </th>
+            <td mat-cell *matCellDef="let element"> {{element.maxMarks}} </td>
+        </ng-container> -->
+    
+        <!-- <ng-container matColumnDef="noofque">
+            <th mat-header-cell *matHeaderCellDef> No. of Que. </th>
+            <td mat-cell *matCellDef="let element"> {{element.noOfQue}} </td>
+        </ng-container> -->
+    
+        <ng-container matColumnDef="year">
+            <th mat-header-cell *matHeaderCellDef> Year </th>
+            <td mat-cell *matCellDef="let element"> {{yearName}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="question">
+            <th mat-header-cell *matHeaderCellDef> Question </th>
+            <td mat-cell *matCellDef="let element"> 
+                <button class="ml20" mat-icon-button color="primary" aria-label="Example icon button with a bookmark icon"
+                [routerLink]="'/admin/department/year/subject/quiz/'+element.quizId" > <mat-icon>quiz</mat-icon> </button>
+                </td>
+        </ng-container>
+       
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef style="text-align: center;"> Action </th>
+          <td mat-cell *matCellDef="let element">
+            <div class="button-container">
+                <button  mat-icon-button style="color: #27384b;" aria-label="Example icon button with a bookmark icon"
+                    (click)="quizDetails(element)"   > <mat-icon>visibility</mat-icon></button>
+            </div>
+                       
+            <div class="button-container">
+                <button class="ml20 deletebtn" mat-icon-button aria-label="Example icon button with a bookmark icon"
+                   (click)="deleteQuiz(element)"> <mat-icon>delete</mat-icon> </button>
+            </div>     
+                    
+            <div class="button-container">
+                <button type="button" class="ml20 editbtn" mat-icon-button aria-label="Example icon button with a bookmark icon"
+                    (click)="updateQuiz(element)"><mat-icon>edit</mat-icon></button>
+            </div>
+             </td>
+        </ng-container>
+
+        <ng-container matColumnDef="attempt">
+            <th mat-header-cell *matHeaderCellDef> Attempt </th>
+            <td mat-cell *matCellDef="let element"> 
+                <button class="ml20" mat-icon-button color="primary" aria-label="Example icon button with a bookmark icon"
+                  [routerLink]="'/admin/quiz-details/'+element.quizId+'/attempt'"> <mat-icon>list</mat-icon> </button>
+            </td>
+          </ng-container>
+      
+      
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    
+        <!-- <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+        </tr> -->
+      </table>
+      <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of users"></mat-paginator>
+</div>
+
+<!-- <mat-card class="mt20" *ngFor="let q of quizes">
+    <mat-card-header>
+        <mat-card-title-group>
+            <mat-card-title>{{q.quizName}}</mat-card-title>
+            <mat-card-subtitle>{{q.subject.subjectName}}</mat-card-subtitle>
+            <p>{{q.updatedTime| date:'medium'}}</p>
+        </mat-card-title-group>
+               
+    </mat-card-header>
+    <mat-card-content>
+        <p>{{q.quizDesc}}</p>
+
+        <button mat-stroked-button class="mb10" color="primary" >Max.Marks {{q.maxMarks}}</button>
+        <button mat-stroked-button class="ml10 mb10" color="primary" >Question: {{q.noOfQue}}</button>
+        <button mat-stroked-button class="ml10 mb10" color="primary" >Start: {{q.startTime | date:'short':'UTC'}}</button>
+        <button mat-stroked-button class="ml10 mb10" color="primary" >End: {{q.endTime | date:'short':'UTC'}}</button>
+        <button mat-stroked-button class="ml10 mb10" color="primary" >Passing Marks: {{q.passingMarks}}</button>
+        <mat-divider></mat-divider>
+    </mat-card-content>
+    <mat-card-actions>
+        <button mat-raised-button color="primary" type="submit" [routerLink]="'/admin/department/year/subject/quiz/'+q.quizId"> View Question</button>
+        <button mat-icon-button class="ml10" color="primary" type="submit" (click)="updateQuiz(q)"><mat-icon>edit</mat-icon></button>
+        <button mat-icon-button class="ml10" color="primary" type="submit" (click)="deleteQuiz(q.quizId)"><mat-icon>delete</mat-icon></button>
+    </mat-card-actions>
+</mat-card> -->

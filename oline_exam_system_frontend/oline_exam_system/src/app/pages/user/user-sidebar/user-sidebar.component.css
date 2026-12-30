@@ -1,0 +1,21 @@
+.body{
+    /* background:#222f3e; */
+    background: linear-gradient(to bottom, #222f3e, #3d5570), #222f3e;;
+    border-bottom-right-radius: 0;
+    height: 100vh;
+} 
+.mat-list-item {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 12px 16px;
+    font-size: 16px;
+    color: white;
+    width: 100%;
+    transition: background-color 0.2s;
+  }
+  
+  .mat-list-item:hover {
+    background-color:rgb(66, 101, 117);
+  } 
+  

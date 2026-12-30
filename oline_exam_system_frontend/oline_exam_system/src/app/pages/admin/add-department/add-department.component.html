@@ -1,0 +1,38 @@
+<mat-card >
+    <mat-card-content >
+        <h1>Add New Departemnt</h1>
+        <!-- {{department | json}} -->
+    </mat-card-content>
+</mat-card> 
+
+<br>
+
+<mat-card>
+    
+    <mat-card-content >
+        <form #addDepartment="ngForm" (ngSubmit)="addDepartment.form.valid && formSubmit()" novalidate autocomplete="off" style="margin-left: 15%;">
+
+            <!-- department name -->
+            <mat-form-field class="w70" appearance="outline">
+                <mat-label>Department Name</mat-label>
+                <input type="text" name="name" matInput placeholder="Enter here"
+                required #name="ngModel"
+                [(ngModel)]="department.departmentName">
+            </mat-form-field>
+
+            <!-- department Desc -->
+            <mat-form-field class="w70" appearance="outline">
+                <mat-label>Department Description</mat-label>
+                <textarea name="description" matInput placeholder="Enter Departemnt Description" rows="7"
+                [(ngModel)]="department.departmentDesc"></textarea>
+            </mat-form-field>
+
+            <mat-card-actions >
+                <div class="container w50">
+                    <button mat-raised-button style="color: white; background: #27384b;" type="submit">Add</button>
+                </div>
+            </mat-card-actions>
+        </form>
+    </mat-card-content>
+    
+</mat-card>

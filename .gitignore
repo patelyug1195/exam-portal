@@ -1,0 +1,20 @@
+# Archive & OS shortcuts
+Exam_Portal_code.zip
+*.lnk
+.DS_Store
+Thumbs.db
+
+# Local backend secrets (see application.properties.example)
+OnlineExamSystem_backend/OnlineExamSystem/src/main/resources/application.properties
+
+# Uploaded user materials
+OnlineExamSystem_backend/OnlineExamSystem/uploads/
+
+# Database dump with personal emails / password hashes (sanitize before committing)
+onlineexamtest.sql
+
+# Build outputs & dependencies (also covered by subproject .gitignore files)
+node_modules/
+dist/
+.angular/
+target/

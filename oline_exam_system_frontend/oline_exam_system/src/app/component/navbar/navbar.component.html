@@ -1,0 +1,45 @@
+<!-- <mat-toolbar color="primary">
+    <mat-toolbar-row>
+      <span>Online Exam System</span>
+      <span class="example-spacer"></span>
+      <button mat-icon-button class="example-icon" aria-label="Example icon-button with menu icon">
+        <mat-icon>menu</mat-icon>
+      </button>
+    </mat-toolbar-row> -->
+
+<mat-toolbar class="toolbar">
+  <mat-toolbar-row>
+    <div mat-card-avatar class="example-header-image"></div>
+    <span class="title">Online Exam System</span>
+    <span class="example-spacer"></span>
+    <a 
+      *ngIf = "!login.isLoggedIn()"
+      [routerLink]="'/login'"
+      mat-button
+      class="example-icon favourite-icon "
+      aria-label="Example icon-button with heart icon">
+      Login
+    </a>
+    <!-- <button mat-button 
+    *ngIf = "!login.isLoggedIn()"
+    [routerLink]="'/login'">basic</button> -->
+
+    <a 
+      (click)="logout()"
+      *ngIf = "login.isLoggedIn()"
+      [routerLink]="'/login'"
+      mat-button
+      class="example-icon favourite-icon "
+      aria-label="Example icon-button with heart icon">
+      Logout
+    </a>
+    <!-- <a 
+      *ngIf = "login.isLoggedIn() && user"
+      mat-button
+      class="example-icon favourite-icon ml20 mr20"
+      aria-label="Example icon-button with heart icon">
+      {{login.getUser().username}}
+    </a> -->
+  </mat-toolbar-row>
+  
+</mat-toolbar>

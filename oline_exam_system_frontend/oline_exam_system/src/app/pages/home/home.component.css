@@ -1,0 +1,49 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+.body{
+    width: 100%;
+    height: 100vh;
+    background-image: linear-gradient(rgba(0,0,0,0.7) 70%,#ad8500),url('https://images.theconversation.com/files/45159/original/rptgtpxd-1396254731.jpg?ixlib=rb-1.1.0&q=45&auto=format&w=600&h=400&fit=crop&dpr=1');
+    background-size: cover;
+    background-position: center;
+    /* text-align: center;  */
+}
+.h-text{
+    max-width: 600px;
+    color: white;
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+}
+.h-text h1{
+    font-size: 3em;
+    font-family: 'Dancing Script',cursive;
+}
+.h-text span{
+    color: #ad8500;
+    font-family: 'Dancing Script', cursive;
+}
+.h-text p{
+    font-size: 20px;
+    margin: 40px 0;
+    line-height: 30px;
+}
+
+.h-text a{
+    text-decoration: none;
+    color: white;
+    background: #ad8500;
+    /* #ad8500 */
+    padding: 10px 20px;
+    margin: 0 15px;
+    letter-spacing: 4px;
+    border-radius: 30px;
+    
+}

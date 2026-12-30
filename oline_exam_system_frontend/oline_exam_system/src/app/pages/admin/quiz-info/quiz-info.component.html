@@ -1,0 +1,25 @@
+<div class="bootstrap-wrapper">
+    <div class="container">
+        <div class="row mt20" >
+          <div class="ml10">
+            <div class="col-md-12">
+              <mat-card-title-group>
+                <mat-card-title> {{quizData.quizName}} </mat-card-title>
+                <mat-card-subtitle>{{quizData.subject.department.departmentName}} / {{quizData.year}} / {{quizData.subject.subjectName}} </mat-card-subtitle>
+                <!-- <mat-card-subtitle> {{quizData.quizDesc}} </mat-card-subtitle> -->
+              </mat-card-title-group><br>
+              <div class="col-md-12 offset-1">
+                <p>{{quizData.quizDesc}}</p>
+                <p> Start Time: {{quizData.startTime | date:'short':'UTC'}} </p>
+                <p> End Time: {{quizData.endTime | date:'short':'UTC'}} </p>
+                <p> Max. Marks: {{quizData.maxMarks}} </p>
+                <p> No. of Question: {{quizData.noOfQue}} </p>
+                <p> Passing Marks: {{quizData.passingMarks}} </p>
+              </div>
+          
+            </div>
+          </div>
+        </div>
+    </div>
+</div>
+

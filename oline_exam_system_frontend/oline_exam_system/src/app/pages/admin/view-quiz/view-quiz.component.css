@@ -1,0 +1,21 @@
+.button-container {
+    width: 33.33%;
+    float: left;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .deletebtn{
+    color: red;
+  }
+  .editbtn{
+    color: green;
+  }
+  
+  button[disabled] {
+    color: gray;
+  }
+  th{
+    font-weight: 700;
+    /* font-size: medium; */
+  }

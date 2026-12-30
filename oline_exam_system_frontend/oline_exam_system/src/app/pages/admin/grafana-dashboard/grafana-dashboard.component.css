@@ -1,0 +1,21 @@
+.mat-card{
+    height: 300px;
+    width: 300px;
+}
+.w45{
+    width: 45%;
+}
+.mb30{
+    margin-bottom: 30px;
+}
+iframe{
+    /* height: 200px;
+    width: 300px; */
+    margin-left: 20px;
+    margin-top: 20px;
+}
+
+.map{
+    height: 300px;
+    width: 90%;
+}

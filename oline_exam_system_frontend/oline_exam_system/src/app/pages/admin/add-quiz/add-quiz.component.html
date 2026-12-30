@@ -1,0 +1,142 @@
+<mat-card >
+    <mat-card-content >
+        <h1>Add New Quiz</h1>
+    </mat-card-content>
+</mat-card> 
+<br>
+<div class="scrollable">
+    <!-- <mat-card>
+        <mat-card-content> -->
+            <div class="bootstrap-wrapper">
+                <div class="container">
+                    <div class="row" >
+                        <div class="col-md-8 offset-md-2">
+                            <mat-card>
+                                <mat-card-content>
+                                    <form #addQuiz="ngForm" (ngSubmit)="addQuiz.form.valid && formSubmit(quizData)" novalidate autocomplete="off">
+                                        <!-- Quiz name -->
+                                        <mat-form-field class="w100" appearance="outline">
+                                            <mat-label>Quiz Title</mat-label>
+                                            <input type="text" name="name" matInput placeholder="Enter here"
+                                            required #name="ngModel"
+                                            [(ngModel)]="quizData.quizName"
+                                            >
+                                        </mat-form-field>
+                            
+                                        <!-- Quiz Desc -->
+                                        <mat-form-field class="w100" appearance="outline">
+                                            <mat-label>Quiz Description</mat-label>
+                                            <textarea name="description" matInput placeholder="Enter Quiz Description" rows="5"
+                                            [(ngModel)]="quizData.quizDesc"></textarea>
+                                        </mat-form-field>
+                            
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <!-- max marks -->
+                                                <mat-form-field class="w100" appearance="outline">
+                                                    <mat-label>Max Marks</mat-label>
+                                                    <input type="number" name="max_marks" matInput placeholder="Enter here"
+                                                    required #max_marks="ngModel"
+                                                    [(ngModel)]="quizData.maxMarks">
+                                                </mat-form-field>
+                
+                                            </div>
+                                            <div class="col-md-6">
+                                                <!-- no of que -->
+                                                <mat-form-field class="w100 ml5" appearance="outline">
+                                                    <mat-label>Number Of Que.</mat-label>
+                                                    <input type="number" name="no_of_que" matInput placeholder="Enter here"
+                                                    [(ngModel)]="quizData.noOfQue">
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+                                        <!-- passing marks -->
+                                        <mat-form-field class="w100" appearance="outline">
+                                            <mat-label>Passing Marks</mat-label>
+                                            <input type="number" name="passing_marks" matInput placeholder="Enter here"
+                                            [(ngModel)]="quizData.passingMarks">
+                                        </mat-form-field>
+                
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <!-- department -->
+                                                <mat-form-field class="w100" appearance="outline">
+                                                    <mat-label>Select Department</mat-label>
+                                                    <mat-select  name="department" (selectionChange)="onDepartmentSelected()" [(ngModel)]="departments.departmentId">
+                                                      <mat-option *ngFor="let dep of departments" [value]="dep.departmentId">{{dep.departmentName}}</mat-option>
+                                                    </mat-select>
+                                                </mat-form-field>
+                
+                                            </div>
+                                            <div class="col-md-6">
+                                                <!-- year -->
+                                                <mat-form-field class="w100 ml5 " appearance="outline">
+                                                    <mat-label>Select Year</mat-label>
+                                                    <mat-select  name="year" (selectionChange)="onYearSelected()" [(ngModel)]="years.yearId">
+                                                      <mat-option *ngFor="let y of years" [value]="y.yearId">{{y.year}}</mat-option>
+                                                    </mat-select>
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+                                        
+                                      <!-- subject -->
+                                      <mat-form-field class="w100" appearance="outline">
+                                        <mat-label>Select Subject</mat-label>
+                                        <mat-select  name="subject" [(ngModel)]="quizData.subject" required #subject="ngModel">
+                                          <mat-option *ngFor="let sub of subjects" [value]="sub">{{sub.subjectName}}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                            
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <!-- start-time -->
+                                            <div class="row ml10">
+                                                <label for="start-time" >Start time</label>
+                                            </div>
+                                            <div class="row">
+                                                <input  class="w93 ml15" type="datetime-local" name="start-time" #start (change)="onChange1(start.value)" [(ngModel)]="quizData.startTime" min="{{todayDate}}">
+                                            </div>
+                
+                                        </div>
+                                        <div class="col-md-6">
+                                            <!-- start-time -->
+                                            <div class="row ml10">
+                                                <label for="end-time">End time</label>
+                                            </div>
+                                            <div class="row">
+                                                <input  class="w93 ml10" type="datetime-local" name="end-time" #end (change)="onChange2(end.value)" [(ngModel)]="quizData.endTime" min="{{quizData.startTime}}">
+                                            </div>
+                
+                                        </div>
+                                    </div>
+                            
+                                        <mat-card-actions >
+                                            <div class="container text-center mt10 ">
+                                                <button mat-raised-button style="color: white; background: #27384b;" type="submit">Add</button>
+                                            </div>
+                                        </mat-card-actions>
+                                    </form>
+                                </mat-card-content>
+                            </mat-card>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <!-- </mat-card-content>
+    </mat-card> -->
+</div>
+<!-- <mat-spinner *ngIf="isLoading"></mat-spinner> -->
+
+
+<!-- <div class="content mt10 mb10">
+    <div fxLayout="row wrap">
+      <div fxFlex="100%" *ngFor="let que of quiz.noOfQue">
+        <mat-card class="mat-elevation-z4 mr10 mt20 mb10" >
+            <mat-card-content>
+                <mat-card-title>question content</mat-card-title>
+                <mat-divider></mat-divider>
+            </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+</div> -->

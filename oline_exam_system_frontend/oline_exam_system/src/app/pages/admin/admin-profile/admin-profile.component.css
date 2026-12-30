@@ -1,0 +1,24 @@
+.mt10{
+    margin-top: 10%;
+}
+.profile-image {
+    width: 100px; /* adjust size as needed */
+    height: 100px;
+    /* background-image: url('path/to/image.jpg'); */
+    background-size: cover;
+    border-radius: 50%;
+    text-align: center;
+    filter: drop-shadow(1px 1px 2px #cbcb56);
+  }
+  .mat-card-content{
+    text-align: center;
+  }
+  h3{
+    margin: 0;
+    margin-left: 7px;
+  }
+
+  .card{
+    margin-top: 10px;
+    filter: drop-shadow(1px 0.5px 2px #2f4864);
+  }

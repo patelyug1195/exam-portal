@@ -1,0 +1,44 @@
+<div class="bootstrap-wrapper" style="margin-left: 5%;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-9">
+                <mat-card class="center">
+                    <mat-card-header>
+                        <mat-card-title>Read the instruction of this page carefully for <b><i>{{quiz.quizName}}</i></b></mat-card-title>
+                        <mat-card-subtitle>{{quiz.quizDesc}}</mat-card-subtitle>
+                    </mat-card-header>                    
+                    <mat-card-content class="mt10">
+                        <mat-divider></mat-divider>
+                        <br>
+                        <h1>Important Instruction</h1>
+                        <ul>
+                            <li>This Quiz is only MCQs type question.</li>
+                            <li>Your quiz start at <b>{{quiz.startTime | date:'short':'UTC'}}.</b> </li>
+                            <li>You have to submit quiz on <b>{{quiz.endTime | date:'shortTime':'UTC'}}.</b></li>
+                            <li>You can attempt quiz only one time.</li>
+                            <li>There are <b>{{quiz.noOfQue}} question</b> in this quiz.</li>
+                            <li>Max marks for this quiz is {{quiz.maxMarks}}.</li>
+                            <li>There are no ngative marking for this quiz.</li>
+                            <li>The quiz will be submited automatically on completion</li>
+                            <li>Make sure you have to attempt the quiz on time </li>
+                        </ul>
+
+                        <mat-divider></mat-divider>
+                        <br>
+                        <h1>Attempting Quiz</h1>
+                        <ul>
+                            <li>Click <b>Start Quiz</b> button to start the quiz</li>
+                            <li>The time will start the <b>{{quiz.startTime | date:'shortTime':'UTC'}}.</b></li>
+                            <li>Scroll down to move to next question.</li>
+                            <li>Click the Submit Test button on completion of quiz.</li>
+                            <!-- <li></li> -->
+                        </ul>
+                    </mat-card-content>
+                    <mat-card-actions style="margin-left: 40%;">
+                        <button class="startbtn" [disabled]="isDisabled" (click)="startQuiz()" mat-raised-button >Start Quiz</button>
+                    </mat-card-actions>
+                </mat-card>
+            </div>
+        </div>
+    </div>
+</div>

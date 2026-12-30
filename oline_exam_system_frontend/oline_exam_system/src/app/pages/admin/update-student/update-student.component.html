@@ -1,0 +1,102 @@
+<div class="bootstrap-wrapper">
+    <div class="container">
+        <div class="row mt20" >
+          <div class="col-md-6 offset-md-1">
+            
+            <mat-card class="full-width">
+                <mat-card-content>
+                    <div class="container text-center">
+                        <img src="" alt=""/>
+                    </div>
+
+                    <h1 class="text-center">Update Student Here !!</h1>
+
+                    <!-- {{ studentData | json }} -->
+
+                    <form #registerForm="ngForm" (ngSubmit)="registerForm.form.valid && formSubmit(studentData)" novalidate autocomplete="off" >
+                  
+                        <!-- first name -->
+                          <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>First Name</mat-label>
+                            <input [(ngModel)]="studentData.firstName" name="firstname" matInput placeholder="Enter firstname" #firstname="ngModel" required >
+                          </mat-form-field>
+                          <!-- <div class="mb10" style="color:red; margin-left: 20px;" *ngIf=" (firstname.touched || registerForm.submitted) && firstname.errors?.['required']" >
+                            First Name is required
+                          </div> -->
+
+                        <!-- lastname -->
+                        <mat-form-field class="full-width" appearance="outline">
+                          <mat-label>Last Name</mat-label>
+                          <input [(ngModel)]="studentData.lastName" name="lastname" matInput placeholder="Enter lastname">
+                        </mat-form-field>
+
+                        <!-- email -->
+                        <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>Email</mat-label>
+                            <input [(ngModel)]="studentData.email" type="text" name="email" matInput placeholder="Enter email" #email="ngModel" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$">
+                        </mat-form-field>
+                        <!-- <div class="mb10" style="color:red; margin-left: 20px;" *ngIf="(email.touched || registerForm.submitted) && email.errors?.['required']" >
+                             Email is required
+                        </div> -->
+                        <div class="mb10" style="color:red; margin-left: 20px;" *ngIf="email.touched && email.errors?.['pattern']">
+                             Enter a valid email address
+                        </div>
+
+                        <!-- phone no -->
+                        <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>Phone Number.</mat-label>
+                            <input [(ngModel)]="studentData.phone" name="phone" matInput placeholder="Enter phone no" #phone="ngModel" maxlength="10" minlength="10">
+                            <!-- <input [(ngModel)]="studentData.phone" matInput name="phone"  minlength="10" maxlength="10" #phone="ngModel"> -->
+                            
+                          </mat-form-field>
+                          <div class="mb10" style="color:red; margin-left: 20px;" *ngIf="email.touched && phone.errors?.['minlength']">
+                            phone number must be 10 digit required
+                       </div>
+                        
+
+                        <!-- username field -->
+                        <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>Username</mat-label>
+                            <input [(ngModel)]="studentData.username" name="username" required matInput placeholder="Enter Username">
+                        </mat-form-field>
+
+                        <!-- password field -->
+                        <!-- <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>Password</mat-label>
+                            <input [(ngModel)]="studentData.password" name="password" type="password" required matInput placeholder="Enter Password">
+                        </mat-form-field> -->
+                        <!-- [type]="hide ? 'password' : 'text'" -->
+                            <!-- <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                              <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button> -->
+
+                        <!-- Department field -->
+                        <!-- [(ngModel)]="yearData.department" -->
+                        <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>Select Department</mat-label>
+                            <mat-select  name="department" (selectionChange)="onDepartmentSelected()" [(ngModel)]="selectedDep">
+                              <mat-option *ngFor="let dep of departments" [value]="dep.departmentId">{{dep.departmentName}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field class="full-width" appearance="outline">
+                          <mat-label>Select Year</mat-label>
+                          <mat-select  name="year" [(ngModel)]="selectedYear">
+                            <mat-option *ngFor="let y of years" [value]="y.yearId">{{y.year}}</mat-option>
+                          </mat-select>
+                      </mat-form-field>
+
+                        <mat-card-actions >
+                            <div class="container text-center">
+                                <button  mat-raised-button color="primary" type="submit">Update</button>
+                                <!-- <button class="ml20" mat-raised-button color="accent">Reset</button> -->
+                            </div>
+                        </mat-card-actions>
+                    </form>
+                </mat-card-content>
+            </mat-card >
+          </div>
+        </div>
+    </div>
+</div>
+  

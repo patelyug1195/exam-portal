@@ -1,0 +1,89 @@
+<div class="bootstrap-wrapper">
+    <div class="container">
+        <div class="row mt20" >
+          <div class="col-md-12">
+
+            <mat-card>
+                <!-- {{question | json}} -->
+                <mat-card-content>
+                    <form #addQuestion="ngForm" (ngSubmit)="addQuestion.form.valid && formSubmit()" novalidate autocomplete="off">
+                  
+                        <!-- que content -->
+                        <mat-form-field class="w100" appearance="outline">
+                            <mat-label>Enter Question Content</mat-label>
+                            <textarea name="que_content" [(ngModel)]="question.queContent" matInput placeholder="Enter Question Content" rows="7" required #que_content="ngModel"></textarea>
+                        </mat-form-field>
+
+                        <!-- answer -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- answer1 -->
+
+                                <mat-form-field class="w100" appearance="outline">
+                                    <mat-label>Enter answer1</mat-label>
+                                    <input name="ans1" [(ngModel)]="answer1.ansContent" matInput text="text" placeholder="Enter here" required #ans1="ngModel">
+                                </mat-form-field>
+
+                            </div>
+                            <div class="col-md-6">
+                                <!-- answer2 -->
+                                <mat-form-field class="w100" appearance="outline">
+                                    <mat-label>Enter answer2</mat-label>
+                                    <input name="ans2" [(ngModel)]="answer2.ansContent" matInput text="text" placeholder="Enter here" required #ans1="ngModel">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- answer3 -->
+                                <mat-form-field class="w100" appearance="outline">
+                                    <mat-label>Enter answer3</mat-label>
+                                    <input name="ans3" [(ngModel)]="answer3.ansContent" matInput text="text" placeholder="Enter here" required #ans3="ngModel"> 
+                                </mat-form-field>
+                            </div>
+                            <div class="col-md-6">
+                                <!-- answer4 -->
+                                <mat-form-field class="w100" appearance="outline">
+                                    <mat-label>Enter answer4</mat-label>
+                                    <input name="ans4" [(ngModel)]="answer4.ansContent" matInput  text="text" placeholder="Enter here" required #ans4="ngModel">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <h3>Enter Correct Answer</h3>
+                        <br>
+                        <mat-radio-group aria-label="Select an option" (change)="changeAnswer($event)"  name="answer" [(ngModel)]="selectedAnswer" color="primary" required #answer="ngModel">
+                            <mat-radio-button value="1" >Answer 1</mat-radio-button>
+                            <mat-radio-button value="2" >Answer 2</mat-radio-button>
+                            <mat-radio-button value="3" >Answer 3</mat-radio-button>
+                            <mat-radio-button value="4" >Answer 4</mat-radio-button>
+                        </mat-radio-group>
+                        <div class="row">
+                            <div class="col-md-4">
+                                
+                            </div>
+                            <div class="col-md-4">
+                                
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <!-- QueMarks -->
+                                <mat-form-field class="w100" appearance="outline">
+                                    <mat-label>Enter Question Marks</mat-label>
+                                    <input name="max_marks" [(ngModel)]="question.questionMarks" matInput type="number" placeholder="Enter here">
+                                </mat-form-field>
+                            </div>
+
+                        </div>
+
+                        <div class="container text-center ">
+                            <button mat-raised-button style="color:white; background: #27384b;" type="submit">Add</button>
+                        </div>
+
+                    </form>
+                </mat-card-content>
+            </mat-card >
+          </div>
+        </div>
+    </div>
+</div>
+  

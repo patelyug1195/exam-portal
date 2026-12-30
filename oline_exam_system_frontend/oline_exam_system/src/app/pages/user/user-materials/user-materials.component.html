@@ -1,0 +1,65 @@
+<mat-card>
+  <mat-card-content>
+    <h1>Study Materials</h1>
+    <p class="subtitle">Browse and download study materials uploaded by your instructor.</p>
+  </mat-card-content>
+  <mat-divider></mat-divider>
+</mat-card>
+
+<br />
+
+<!-- Loading Spinner -->
+<div *ngIf="isLoading" class="spinner-container">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<!-- No Materials Message -->
+<div *ngIf="!isLoading && materials.length === 0" class="no-data">
+  <mat-card>
+    <mat-card-content>
+      <p>No materials available yet. Check back later.</p>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- Materials Cards (read-only with local download) -->
+<div *ngIf="!isLoading && materials.length > 0" class="bootstrap-wrapper">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6" *ngFor="let material of materials">
+        <mat-card class="material-card mt10">
+          <mat-card-header>
+            <mat-icon mat-card-avatar class="material-icon">menu_book</mat-icon>
+            <mat-card-title>{{ material.title }}</mat-card-title>
+            <mat-card-subtitle>{{ material.subjectName || 'General' }}</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <p class="material-desc">{{ material.description }}</p>
+            
+            <div class="file-badge" *ngIf="material.originalFileName || material.fileName">
+              <mat-icon class="badge-icon">insert_drive_file</mat-icon>
+              <span class="badge-filename">{{ material.originalFileName || material.fileName }}</span>
+            </div>
+
+            <p class="uploaded-by" *ngIf="material.uploadedBy">
+              <mat-icon class="small-icon">person</mat-icon>
+              Uploaded by: {{ material.uploadedBy }}
+            </p>
+          </mat-card-content>
+
+          <mat-card-actions *ngIf="material.fileName || material.originalFileName">
+            <button mat-raised-button
+              style="background: #27384b; color: white;"
+              [disabled]="downloadingId === material.materialId"
+              (click)="downloadMaterial(material)">
+              <mat-icon *ngIf="downloadingId !== material.materialId">download</mat-icon>
+              <mat-icon *ngIf="downloadingId === material.materialId">hourglass_empty</mat-icon>
+              {{ downloadingId === material.materialId ? 'Downloading...' : 'Download File' }}
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>

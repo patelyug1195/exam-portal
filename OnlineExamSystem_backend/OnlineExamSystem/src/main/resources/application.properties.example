@@ -1,0 +1,22 @@
+# Copy this file to application.properties and fill in your local credentials
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/onlineexamtest
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_DB_PASSWORD
+
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=update
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=YOUR_EMAIL@gmail.com
+spring.mail.password=YOUR_GMAIL_APP_PASSWORD
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+
+# File upload configuration
+spring.servlet.multipart.max-file-size=50MB
+spring.servlet.multipart.max-request-size=50MB
+material.upload.dir=uploads/materials

@@ -1,0 +1,16 @@
+.no-scroll-container {
+    overflow-x: hidden;
+    
+  }
+  
+  .scrollable {
+    height: 500px;
+    overflow: auto;
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+    margin-top: 20px;
+  }
+  
+  .scrollable::-webkit-scrollbar {
+    display: none;
+  }

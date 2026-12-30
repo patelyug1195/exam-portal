@@ -1,0 +1,55 @@
+<mat-card >
+    <mat-card-content >
+        <h1>Add New Subject</h1>
+    </mat-card-content>
+</mat-card> 
+
+<br>
+
+<mat-card>
+    
+    <mat-card-content >
+        <form #addSubject="ngForm" (ngSubmit)="addSubject.form.valid && formSubmit()" novalidate  style="margin-left: 15%;">
+
+            <!-- department name -->
+            <mat-form-field class="w70" appearance="outline">
+                <mat-label>Subject Name</mat-label>
+                <input type="text" name="name" matInput placeholder="Enter here"
+                required 
+                [(ngModel)]="subjectData.subjectName" #name="ngModel">
+            </mat-form-field>
+
+            <!-- department Desc -->
+            <mat-form-field class="w70" appearance="outline">
+                <mat-label>Subject Description</mat-label>
+                <textarea name="description" matInput placeholder="Enter Subject Description" rows="7"
+                [(ngModel)]="subjectData.subjectDesc"></textarea>
+            </mat-form-field>
+
+            <!-- department -->
+            <mat-form-field class="w70" appearance="outline">
+                <mat-label>Select Department</mat-label>
+                <mat-select  name="department" (selectionChange)="onDepartmentSelected()" [(ngModel)]="subjectData.department" required #department="ngModel">
+                  <mat-option *ngFor="let dep of departments" [value]="dep" >{{dep.departmentName}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <!-- year -->
+            <mat-form-field class="w70" appearance="outline">
+              <mat-label>Select Year</mat-label>
+              <mat-select  name="year" [(ngModel)]="subjectData.yearId" required #year="ngModel">
+                <mat-option *ngFor="let y of years" [value]="y.yearId">{{y.year}}</mat-option>
+              </mat-select>
+          </mat-form-field>
+
+            <mat-card-actions >
+                <div class="container w50">
+                    <button mat-raised-button style="color: white; background: #27384b;" type="submit">Add</button>
+                </div>
+            </mat-card-actions>
+
+        </form>
+    </mat-card-content>
+    
+</mat-card>
+

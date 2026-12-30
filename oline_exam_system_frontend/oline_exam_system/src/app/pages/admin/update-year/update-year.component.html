@@ -1,0 +1,49 @@
+<mat-card >
+    <mat-card-content >
+        <h1>Update Year</h1>
+        <!-- {{department | json}} -->
+    </mat-card-content>
+</mat-card> 
+<br>
+
+<mat-card>
+    
+    <mat-card-content >
+        <form #addyear="ngForm" (ngSubmit)="addyear.form.valid && formSubmit(yearData)" novalidate autocomplete="off" style="margin-left: 15%;">
+
+            <!-- Year name -->
+            <!-- <mat-form-field class="w70" appearance="outline">
+                <mat-label>Select Year</mat-label>
+                <input type="text" name="name" matInput placeholder="Enter here"
+                required #name="ngModel"
+                [(ngModel)]="yearData.year"
+                >
+            </mat-form-field> -->
+
+            <mat-form-field class="w70" appearance="outline">
+                <mat-label>Select Year</mat-label>
+                <mat-select  name="name" [(ngModel)]="yearData.year" required #name="ngModel">
+                    <mat-option *ngFor="let year of years" [value]="year">{{year}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <!-- Department field -->
+            <mat-form-field class="w70" appearance="outline">
+                <mat-label>Select Department</mat-label>
+                <mat-select  name="department" [(ngModel)]="selectedDep" required #department="ngModel">
+                  <mat-option *ngFor="let d of departments" [value]="d.departmentId">
+                    {{d.departmentName}}
+                  </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-card-actions >
+                <div class="container w50">
+                    <button  mat-raised-button style="color: white; background: #27384b;" type="submit">Update</button>
+                </div>
+            </mat-card-actions>
+        </form>
+    </mat-card-content>
+    
+</mat-card>
+<!-- {{yearData | json}} -->

@@ -1,0 +1,162 @@
+<mat-card>
+  <mat-card-content>
+    <h1>Materials</h1>
+  </mat-card-content>
+  <mat-divider></mat-divider>
+  <div class="container text-center mt10 mb10">
+    <button mat-mini-fab style="color: white; background: #27384b;" (click)="toggleForm()"
+      aria-label="Add material button">
+      <mat-icon>{{ showForm ? 'close' : 'add' }}</mat-icon>
+    </button>
+  </div>
+</mat-card>
+
+<!-- Add / Edit Form -->
+<div *ngIf="showForm" class="form-container bootstrap-wrapper">
+  <div class="container mt10 mb10">
+    <mat-card class="form-card">
+      <mat-card-content>
+        <h2>{{ isEditing ? 'Edit Material' : 'Add New Material' }}</h2>
+        <mat-divider></mat-divider>
+        <br />
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Title</mat-label>
+          <input matInput [(ngModel)]="materialForm.title" placeholder="Enter material title" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Subject Name</mat-label>
+          <input matInput [(ngModel)]="materialForm.subjectName" placeholder="Enter subject name" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea matInput [(ngModel)]="materialForm.description" rows="3"
+            placeholder="Enter description" required></textarea>
+        </mat-form-field>
+
+        <!-- Local File Upload Section -->
+        <div class="file-upload-section">
+          <label class="file-upload-label">Material File (from your computer)</label>
+          <div class="file-upload-box">
+            <!-- Hidden native file input -->
+            <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none;" />
+
+            <!-- Prominent Upload / Choose File Button -->
+            <button type="button" mat-raised-button class="upload-btn" (click)="fileInput.click()">
+              <mat-icon>cloud_upload</mat-icon>
+              <span>{{ selectedFile ? 'Change File' : 'Upload File' }}</span>
+            </button>
+
+            <!-- Show selected file info -->
+            <div *ngIf="selectedFile" class="selected-file-info">
+              <mat-icon class="file-icon">insert_drive_file</mat-icon>
+              <span class="file-name">{{ selectedFile.name }}</span>
+              <span class="file-size">({{ (selectedFile.size / 1024).toFixed(1) }} KB)</span>
+              <button mat-icon-button color="warn" type="button" (click)="removeSelectedFile(); fileInput.value = ''"
+                aria-label="Remove selected file">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+
+            <!-- Existing file notice in edit mode -->
+            <div *ngIf="isEditing && currentFileName && !selectedFile" class="current-file-info">
+              <mat-icon class="file-icon">attach_file</mat-icon>
+              <span class="file-name">Current file: <strong>{{ currentFileName }}</strong></span>
+              <span class="sub-hint">(Leave untouched or click "Upload File" to replace)</span>
+            </div>
+
+            <!-- No file selected prompt when adding -->
+            <div *ngIf="!selectedFile && (!isEditing || !currentFileName)" class="no-file-text">
+              <span>No file selected yet. Click "Upload File" to browse from your device.</span>
+            </div>
+          </div>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width mt10">
+          <mat-label>Uploaded By</mat-label>
+          <input matInput [(ngModel)]="materialForm.uploadedBy" placeholder="Your name" />
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-raised-button style="background: #27384b; color: white;" [disabled]="isSubmitting"
+            (click)="submitMaterial()">
+            <mat-icon *ngIf="!isSubmitting">check</mat-icon>
+            {{ isEditing ? 'Update Material' : 'Add Material' }}
+          </button>
+          <button mat-raised-button class="ml10" (click)="toggleForm()" [disabled]="isSubmitting">Cancel</button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<br />
+
+<!-- Materials Table -->
+<div class="bootstrap-wrapper">
+  <div class="container">
+    <div class="mt10">
+      <div class="mat-elevation-z8 mb10">
+        <table mat-table [dataSource]="dataSource">
+
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef>Title</th>
+            <td mat-cell *matCellDef="let element">{{ element.title }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="subjectName">
+            <th mat-header-cell *matHeaderCellDef>Subject</th>
+            <td mat-cell *matCellDef="let element">{{ element.subjectName }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef>Description</th>
+            <td mat-cell *matCellDef="let element" class="desc-cell">{{ element.description }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="file">
+            <th mat-header-cell *matHeaderCellDef>File</th>
+            <td mat-cell *matCellDef="let element">
+              <div *ngIf="element.originalFileName || element.fileName" class="file-cell">
+                <button mat-stroked-button color="primary" class="download-cell-btn" (click)="downloadMaterial(element)">
+                  <mat-icon>download</mat-icon>
+                  <span class="file-text-truncate">{{ element.originalFileName || element.fileName }}</span>
+                </button>
+              </div>
+              <span *ngIf="!element.originalFileName && !element.fileName">—</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="uploadedBy">
+            <th mat-header-cell *matHeaderCellDef>Uploaded By</th>
+            <td mat-cell *matCellDef="let element">{{ element.uploadedBy }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef style="text-align: center;">Action</th>
+            <td mat-cell *matCellDef="let element">
+              <div class="button-container">
+                <button mat-icon-button style="color: #27384b;" (click)="editMaterial(element)"
+                  aria-label="Edit material">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              </div>
+              <div class="button-container">
+                <button class="ml10 deletebtn" mat-icon-button (click)="deleteMaterial(element)"
+                  aria-label="Delete material">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+        <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of materials"></mat-paginator>
+      </div>
+    </div>
+  </div>
+</div>

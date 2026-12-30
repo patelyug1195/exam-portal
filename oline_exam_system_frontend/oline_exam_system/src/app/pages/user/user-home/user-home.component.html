@@ -1,0 +1,61 @@
+
+<ng-container *ngIf="isLoading">
+  <div class="loading-overlay">
+    <div class="loading-spinner"></div>
+  </div>
+</ng-container>
+
+<mat-card style="background:  rgb(238, 235, 235); margin-right: 10px;">
+    <mat-card-header>
+        <mat-card-title>{{department}}</mat-card-title>
+        <mat-card-subtitle>{{year}}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+    </mat-card-content>
+</mat-card> 
+<br>
+
+<div *ngIf="quizes">
+  <div class="scrollable">
+    <div class="content mb10 ">
+      <div fxLayout="row wrap">
+        <ng-container *ngFor="let quiz of quizes">
+          <div fxFlex="100%" *ngIf="!isQuizExpired(quiz)">
+            <mat-card class="mat-elevation-z4 card" >
+              <mat-card-content>
+                <mat-card-title>{{quiz.quizName}}</mat-card-title>
+                <mat-card-subtitle>{{quiz.subject.subjectName}}</mat-card-subtitle>
+    
+                <p><i>{{quiz.quizDesc}}</i></p>
+    
+                <button class="mr20" mat-raised-button style="background-color: #2f4864; color: white; width: 100px; font-size: medium;" aria-label="Example icon button with a bookmark icon"
+                 [routerLink]="'/user/quiz/instruction/'+quiz.quizId" > start </button>
+                <button mat-button style="color: rgb(22, 22, 126);">Max.Marks: {{quiz.maxMarks}} </button>
+                <button mat-button class="ml10" style="color: rgb(22, 22, 126);" >Question: {{quiz.noOfQue}}</button>
+                <button mat-button class="ml10" style="color: rgb(22, 22, 126);" >Start: {{quiz.startTime | date:'short':'UTC'}}</button>
+                <button mat-button class="ml10" style="color: rgb(22, 22, 126);" >End: {{quiz.endTime | date:'short':'UTC'}}</button>
+                  
+                <!-- <mat-divider></mat-divider> -->
+              </mat-card-content>
+              <!-- <mat-card-actions>
+                <button class="ml20" mat-raised-button color="primary" aria-label="Example icon button with a bookmark icon"
+                 [routerLink]="'/user/quiz/instruction/'+quiz.quizId" > start </button>
+              </mat-card-actions> -->
+            </mat-card>
+          </div>
+        </ng-container>
+
+        <!-- Shown when no active or upcoming quizzes remain -->
+        <div fxFlex="100%" *ngIf="getActiveQuizesCount() === 0">
+          <mat-card class="mat-elevation-z2" style="background: #ffffff; margin-top: 20px; text-align: center; padding: 30px;">
+            <mat-card-content>
+              <mat-icon style="font-size: 48px; width: 48px; height: 48px; color: #888;">event_busy</mat-icon>
+              <h3 style="margin-top: 15px; color: #555;">No Active or Upcoming Quizzes</h3>
+              <p style="color: #777;">All scheduled quizzes have ended. Any new quizzes scheduled for your department and year will appear here.</p>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
